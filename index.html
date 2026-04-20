@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тимофей | Web Designer</title>
+
+<style>
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #0f172a;
+    color: white;
+}
+
+header {
+    padding: 15px;
+    text-align: center;
+    background: #1e293b;
+    position: sticky;
+    top: 0;
+}
+
+nav a {
+    margin: 10px;
+    color: #38bdf8;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.btn {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: #38bdf8;
+    color: black;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.projects, .contact {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.card {
+    display: inline-block;
+    width: 260px;
+    margin: 10px;
+    background: #1e293b;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.top-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #38bdf8;
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>Тимофей | Web Designer</h2>
+    <nav>
+        <a onclick="goTo('top')">Главная</a>
+        <a onclick="goTo('projects')">Работы</a>
+        <a onclick="goTo('contact')">Контакты</a>
+    </nav>
+</header>
+
+<section id="top" class="hero">
+    <h1>Мой сайт</h1>
+    <div class="btn" onclick="goTo('contact')">Связаться</div>
+</section>
+
+<section id="projects" class="projects">
+    <h2>Мои работы</h2>
+
+    <div class="card">Проект 1</div>
+    <div class="card">Проект 2</div>
+    <div class="card">Проект 3</div>
+</section>
+
+<section id="contact" class="contact">
+    <h2>Контакты</h2>
+
+    <form onsubmit="sendForm(event)">
+        <input placeholder="Имя" required>
+
+        <input type="email" placeholder="Email" required>
+
+        <textarea placeholder="Сообщение"></textarea>
+
+        <button type="submit">Отправить</button>
+    </form>
+</section>
+
+<div class="top-btn" onclick="goTo('top')" id="topBtn">↑</div>
+
+<script>
+// Переход по сайту
+function goTo(id) {
+    document.getElementById(id).scrollIntoView();
+}
+
+// Форма
+function sendForm(e) {
+    e.preventDefault();
+    alert("Сообщение отправлено ✅");
+}
+
+// Кнопка вверх
+const btn = document.getElementById("topBtn");
+
+window.onscroll = () => {
+    if (window.scrollY > 300) {
+        btn.style.display = "block";
+    } else {
+        btn.style.display = "none";
+    }
+}
+</script>
+
+</body>
+</html>
